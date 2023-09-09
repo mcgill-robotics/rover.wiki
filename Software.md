@@ -13,7 +13,7 @@ Catkin : https://catkin-tools.readthedocs.io/en/latest/installing.html (For buil
 
  
 
-### For M1/M2 Macs:
+### For M1/M2 Macs
 
 VMware fusion: https://customerconnect.vmware.com/downloads/get-download?downloadGroup=FUS-PUBTP-22H2
 
