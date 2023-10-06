@@ -25,7 +25,6 @@ All information on team, codebase, and theory can be found through the pages sid
 * Ellie
 * Sean
 * Garrett
-* Isabella
 * Sara Chouinard
 * Helen Deng
 
