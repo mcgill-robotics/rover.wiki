@@ -15,11 +15,18 @@ There are several steps to autonomous control with a model whilst not going full
 
 (https://file.tavsys.net/control/controls-engineering-in-frc.pdf, p.238)
 
-Trajectory Following:
+4. Trajectory Following:
 - This process takes the trajectory and feeds it in a control system.
 - Control system is the glue that translates Software data to physical results
 - This part is more for embedded part.
 - Use of Traditional control method (Model-free) PID, Feed-forward controllers, or Model-based control methods (state-space, LQR) to make the physical robot do want we want it to do accurately and efficiently (These controllers should have a seperate wiki section)
 - There are many strategies, none are perfect, many are bad (ex: D controller)
 - We feeding the vector/array/list/lookup table of the trajectory to the controller.
-[block diagram of the control system is here]
+[block diagram of a control system is here]
+
+
+In a simpler way:
+1. We find out where we are to make a **configuration space** (not detailed, that's just the vocabulary word in robotics)
+2. We draw a line (in **configuration space**) based on where we want to go (has physical meaning, no kinematic meaning) to make a **Path**
+3. We apply kinematics to the line (has physical meaning, has kinematic meaning) to **Trajectory**
+4. We take the **Trajectory **and feed it in the control system to make it happen in real life
