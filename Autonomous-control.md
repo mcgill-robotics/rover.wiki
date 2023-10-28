@@ -1,0 +1,25 @@
+There are several steps to autonomous control with a model whilst not going full state-space control:
+1. Localisation 
+   - Process of finding the state of the robot (robot pose, in x, y, z, theta, phi, gamma) or system (system pose in x,y,z, theta, phi, gamma)
+2. Path planning 
+   - Process of drawing a constrained line to travel the wanted space (terrain, maze, arm angles, etc)
+       - Typical curves: hermite splines, Cubic hermite splines allows for C1 continuity, Quintic hermite splines allow for C2 continuity
+3. Trajectory Generation
+   - Process of generating a parameterized vector/array/list/lookup table (it can also be done in real-time), where we plan with time the states needed for control with respect to time. For example for a 1d arm: theta, omega, omega_dot. For example for a differential drive: position, linear velocity, linear acceleration, yaw angle, angular velocity, angular acceleration.
+   - This process takes into account the kinematics of the system
+       - Ex: for a differential drive, your max linear velocity depends on your angular velocity and vice versa. Think about it, you cannot go full speed forward whilst turning at the maximum angular velocity at the same time. You can either turn at full angular velocity, or move at maximum linear velocity. 
+   - This process requires a motion profile, which is an arbitrary definition for the velocity limit of our system. Although it is arbitrary, it still needs to not exceed the physical limits of the actual robot. 
+       - A typical profile is known as the trapezoid profile, where a V_max (also called cruise velocity V_cruise) and A is defined. A being the constant acceleration.
+       - Another one is known as a s-curve profile, where V_max is defined, A_max is defined, and J is defined. A_max is the maximum acceleration. J is the maximum Jerk (d^3x/dt^3, dA/dt). This leads to a smoother velocity at the cost of more complex computations.
+![image](https://github.com/mcgill-robotics/rover/assets/20101307/b755e583-1004-42e2-86a2-1c49552c82e2)
+
+(https://file.tavsys.net/control/controls-engineering-in-frc.pdf, p.238)
+
+Trajectory Following:
+- This process takes the trajectory and feeds it in a control system.
+- Control system is the glue that translates Software data to physical results
+- This part is more for embedded part.
+- Use of Traditional control method (Model-free) PID, Feed-forward controllers, or Model-based control methods (state-space, LQR) to make the physical robot do want we want it to do accurately and efficiently (These controllers should have a seperate wiki section)
+- There are many strategies, none are perfect, many are bad (ex: D controller)
+- We feeding the vector/array/list/lookup table of the trajectory to the controller.
+[block diagram of the control system is here]
