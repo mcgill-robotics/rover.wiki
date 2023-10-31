@@ -29,4 +29,9 @@ In a simpler way:
 1. We find out where we are to make a **configuration space** (not detailed, that's just the vocabulary word in robotics)
 2. We draw a line (in **configuration space**) based on where we want to go (has physical meaning, no kinematic meaning) to make a **Path**
 3. We apply kinematics to the line (has physical meaning, has kinematic meaning) to **Trajectory**
-4. We take the **Trajectory **and feed it in the control system to make it happen in real life
+4. We take the **Trajectory** and feed it in the control system to make it happen in real life
+
+Footnote: Why do all of this if we can just use a Position PID?
+1. Position PID is a 1D version of these four steps, and the path drawn is a straight line since we're in 1D space
+2. In position PID, there is a problem where the output of the PID might exceed the capabilities of the system (control command), and this can leads to issues such as integral windup. ex: the error makes the PID output a control command of 100m/s, but the system can only physically output 5m/s. The trajectory generation allows us to address this issue since we can limit max_vel and acceleration to something reasonable, or to barely under the physical limitations of the real system. In other words, with trajectory generation, we take into account the real kinematics of the system.
+3. We lose control over velocity => we lose control over acceleration. Depending on the PID gains, in position control, a sudden error may lead to super fast acceleration of the system (thus dangerous forces), which is not only dangerous, but also can lead to imprecision, due to physical dynamics (ex: air resistance, wheel slippage, friction, etc.) 
